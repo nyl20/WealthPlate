@@ -35,7 +35,7 @@ function App() {
               <Home className="w-5 h-5 text-emerald-600" />
               <span className="text-sm font-medium text-emerald-900">Dining In</span>
             </div>
-            <div className="text-3xl font-bold text-emerald-700">${diningInTotal.toFixed(2)}</div>
+            <div className="text-xl sm:text-2xl font-bold text-emerald-700">${diningInTotal.toFixed(2)}</div>
             <div className="text-xs text-emerald-600 mt-1">
               {transactions.filter(t => t.type === 'dining-in').length} transactions
             </div>
@@ -46,7 +46,7 @@ function App() {
               <CreditCard className="w-5 h-5 text-orange-600" />
               <span className="text-sm font-medium text-orange-900">Eating Out</span>
             </div>
-            <div className="text-3xl font-bold text-orange-700">${eatingOutTotal.toFixed(2)}</div>
+            <div className="text-xl sm:text-2xl font-bold text-orange-700">${eatingOutTotal.toFixed(2)}</div>
             <div className="text-xs text-orange-600 mt-1">
               {transactions.filter(t => t.type === 'eating-out').length} transactions
             </div>
@@ -98,50 +98,52 @@ function App() {
 
         <div className="space-y-3">
           {transactions.map((transaction) => (
-            <div key={transaction.id} className="flex items-center gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${transaction.type === 'dining-in' ? 'bg-emerald-100' :
-                transaction.type === 'eating-out' ? 'bg-orange-100' : 'bg-blue-100'
-                }`}>
-                {transaction.type === 'dining-in' ? (
-                  <Home className={`w-6 h-6 text-emerald-600`} />
-                ) : transaction.type === 'eating-out' ? (
-                  <CreditCard className={`w-6 h-6 text-orange-600`} />
-                ) : (
-                  <Activity className={`w-6 h-6 text-blue-600`} />
-                )}
-              </div>
+            <div key={transaction.id} className="p-3 sm:p-4 rounded-xl hover:bg-gray-50 transition-colors">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className={`flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center ${transaction.type === 'dining-in' ? 'bg-emerald-100' :
+                    transaction.type === 'eating-out' ? 'bg-orange-100' : 'bg-blue-100'
+                    }`}>
+                    {transaction.type === 'dining-in' ? (
+                      <Home className={`w-6 h-6 text-emerald-600`} />
+                    ) : transaction.type === 'eating-out' ? (
+                      <CreditCard className={`w-6 h-6 text-orange-600`} />
+                    ) : (
+                      <Activity className={`w-6 h-6 text-blue-600`} />
+                    )}
+                  </div>
 
-              <div className="flex-1">
-                <div className="font-semibold text-gray-900">{transaction.name}</div>
-                <div className="text-xs text-gray-500 flex items-center gap-2">
-                  <span>{transaction.date}</span>
-                  <span>•</span>
-                  <span>{transaction.source}</span>
-                  {transaction.splitBill && (
-                    <>
-                      <span>•</span>
-                      <span className="text-emerald-600">Split bill</span>
-                    </>
-                  )}
+                  <div className="min-w-0">
+                    <div className="font-semibold text-gray-900 truncate leading-tight">{transaction.name}</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 ml-2 flex-shrink-0">
+                  <div className="font-bold text-lg sm:text-xl text-gray-900">${transaction.amount.toFixed(2)}</div>
                 </div>
               </div>
 
-              <div className="text-right">
-                <div className="font-bold text-gray-900">${transaction.amount.toFixed(2)}</div>
+              <div className="mt-1 text-xs text-gray-500 flex items-center gap-2">
+                <span className="truncate">{transaction.date}</span>
+                <span className="hidden sm:inline">•</span>
+                <span className="truncate">{transaction.source}</span>
                 {transaction.splitBill && (
-                  <div className="text-xs text-gray-500 line-through">${transaction.originalAmount.toFixed(2)}</div>
+                  <>
+                    <span className="hidden sm:inline">•</span>
+                    <span className="text-emerald-600">Split bill</span>
+                    <span className="text-xs text-gray-500 line-through">${transaction.originalAmount.toFixed(2)}</span>
+                  </>
                 )}
+                <button
+                  onClick={() => {
+                    setEditingTransaction(transaction);
+                    setShowTransactionModal(true);
+                  }}
+                  className="ml-auto p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                >
+                  <Edit2 className="w-4 h-4 text-gray-400" />
+                </button>
               </div>
-
-              <button
-                onClick={() => {
-                  setEditingTransaction(transaction);
-                  setShowTransactionModal(true);
-                }}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-              >
-                <Edit2 className="w-4 h-4 text-gray-400" />
-              </button>
             </div>
           ))}
         </div>

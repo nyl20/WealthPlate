@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { TrendingUp, DollarSign, Home, Activity } from 'lucide-react';
 
 export default function Dashboard({
@@ -11,7 +11,22 @@ export default function Dashboard({
   diningInTotal,
   gymVisits
 }) {
-  // Component code here
+  const containerRef = useRef(null);
+  const barRefs = useRef([]);
+
+  // Scroll the chart to make the selectedMonth bar visible/centered
+  useEffect(() => {
+    const container = containerRef.current;
+    const bar = barRefs.current[selectedMonth];
+    if (!container || !bar) return;
+
+    const barLeft = bar.offsetLeft;
+    const barWidth = bar.offsetWidth;
+    const containerWidth = container.clientWidth;
+    const targetScrollLeft = Math.max(0, barLeft - (containerWidth - barWidth) / 2);
+
+    container.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
+  }, [selectedMonth, monthlyData]);
   return (
     <div className="space-y-6">
       {/* Hero Card */}
@@ -51,7 +66,7 @@ export default function Dashboard({
           <div className="scroll-fade-left hidden sm:block" />
           <div className="scroll-fade-right hidden sm:block" />
 
-          <div className="overflow-x-auto no-scrollbar">
+          <div className="overflow-x-auto no-scrollbar" ref={containerRef}>
             <div className="flex items-end h-48 gap-2" style={{ minWidth: 'max-content' }}>
               {Array.isArray(monthlyData) && monthlyData.length > 0 ? (
                 (() => {
@@ -61,6 +76,7 @@ export default function Dashboard({
                     return (
                       <div
                         key={idx}
+                        ref={(el) => (barRefs.current[idx] = el)}
                         className="flex flex-col items-center gap-2 cursor-pointer h-full min-w-[56px]"
                         onClick={() => setSelectedMonth(idx)}
                       >
