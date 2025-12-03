@@ -45,41 +45,49 @@ export default function Dashboard({
           </div>
         </div>
 
-        <div className="flex items-end justify-between h-48 gap-2">
-          {Array.isArray(monthlyData) && monthlyData.length > 0 ? (
-            (() => {
-              const maxAmount = Math.max(...monthlyData, 1);
-              return monthlyData.map((amount, idx) => {
-                const heightPercent = (amount / maxAmount) * 100;
-                return (
-                  <div
-                    key={idx}
-                    className="flex-1 flex flex-col items-center gap-2 cursor-pointer h-full"
-                    onClick={() => setSelectedMonth(idx)}
-                  >
-                    {/* Make a container that fills the available height so % heights for the bar work */}
-                    <div className="flex-1 flex items-end w-full">
+        {/* Make the chart horizontally scrollable on small screens: outer container handles overflow, inner flex uses nowrap and each bar has a min-width */}
+        <div className="relative -mx-2 px-2">
+          {/* left/right fade indicators */}
+          <div className="scroll-fade-left hidden sm:block" />
+          <div className="scroll-fade-right hidden sm:block" />
+
+          <div className="overflow-x-auto no-scrollbar">
+            <div className="flex items-end h-48 gap-2" style={{ minWidth: 'max-content' }}>
+              {Array.isArray(monthlyData) && monthlyData.length > 0 ? (
+                (() => {
+                  const maxAmount = Math.max(...monthlyData, 1);
+                  return monthlyData.map((amount, idx) => {
+                    const heightPercent = (amount / maxAmount) * 100;
+                    return (
                       <div
-                        // gradient fill + animated height (origin-bottom) + subtle hover
-                        className={`w-full rounded-t-lg transition-all origin-bottom relative group overflow-hidden bg-gradient-to-t ${idx === selectedMonth ? 'from-emerald-500 to-teal-400' : 'from-emerald-200 to-emerald-300 hover:from-emerald-300 hover:to-emerald-400'}`}
-                        style={{ height: `${heightPercent}%`, transitionDelay: `${idx * 40}ms` }}
+                        key={idx}
+                        className="flex flex-col items-center gap-2 cursor-pointer h-full min-w-[56px]"
+                        onClick={() => setSelectedMonth(idx)}
                       >
-                        {/* Tooltip on hover */}
-                        <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                          ${amount}
+                        {/* Make a container that fills the available height so % heights for the bar work */}
+                        <div className="flex-1 flex items-end w-full">
+                          <div
+                            className={`w-full rounded-t-lg transition-all origin-bottom relative group overflow-hidden bg-gradient-to-t ${idx === selectedMonth ? 'from-emerald-500 to-teal-400' : 'from-emerald-200 to-emerald-300 hover:from-emerald-300 hover:to-emerald-400'}`}
+                            style={{ height: `${heightPercent}%`, transitionDelay: `${idx * 40}ms` }}
+                          >
+                            {/* Tooltip on hover */}
+                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                              ${amount}
+                            </div>
+                          </div>
                         </div>
+                        <span className={`text-xs ${idx === selectedMonth ? 'text-emerald-600 font-semibold' : 'text-gray-400'}`}>
+                          {months[idx]}
+                        </span>
                       </div>
-                    </div>
-                    <span className={`text-xs ${idx === selectedMonth ? 'text-emerald-600 font-semibold' : 'text-gray-400'}`}>
-                      {months[idx]}
-                    </span>
-                  </div>
-                );
-              });
-            })()
-          ) : (
-            <div className="flex-1 text-center text-sm text-gray-400">No monthly data available</div>
-          )}
+                    );
+                  });
+                })()
+              ) : (
+                <div className="flex-1 text-center text-sm text-gray-400">No monthly data available</div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
