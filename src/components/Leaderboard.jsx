@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, Trophy, DollarSign, Home, Activity } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 
 export default function Leaderboard({
 }) {

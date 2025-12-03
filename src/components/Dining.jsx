@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { TrendingUp, DollarSign, Home, Activity } from 'lucide-react';
+import { Home, Activity } from 'lucide-react';
 
 export default function Dining({
   potentialSavings,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, DollarSign, Home, Activity } from 'lucide-react';
+// import { TrendingUp, DollarSign, Home, Activity } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Eating({

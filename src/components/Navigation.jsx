@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, CreditCard, Trophy, User, DollarSign, Home, Activity } from 'lucide-react';
+import { TrendingUp, CreditCard, Trophy, User, Home } from 'lucide-react';
 
 export default function Dashboard({
   activeTab,
