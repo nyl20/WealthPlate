@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, User, DollarSign, Home, Activity } from 'lucide-react';
+import { User } from 'lucide-react';
 
 export default function Profile({
 }) {

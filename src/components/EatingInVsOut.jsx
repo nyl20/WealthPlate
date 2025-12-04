@@ -2,6 +2,7 @@ import React from 'react';
 // import { TrendingUp, DollarSign, Home, Activity } from 'lucide-react';
 import { useState } from 'react';
 
+// Modal for eating updates
 export default function Eating({
   editingTransaction,
   setEditingTransaction,

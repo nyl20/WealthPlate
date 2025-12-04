@@ -45,14 +45,14 @@ export default function Dashboard({
           <span className="text-xs font-medium">Compete</span>
         </button>
 
-        <button
+        {/* <button
           onClick={() => setActiveTab('profile')}
           className={`flex flex-col items-center gap-1 px-4 py-2 rounded-xl transition-colors ${activeTab === 'profile' ? 'bg-emerald-50 text-emerald-600' : 'text-gray-400 hover:text-gray-600'
             }`}
         >
           <User className="w-6 h-6" />
           <span className="text-xs font-medium">Profile</span>
-        </button>
+        </button> */}
       </div>
     </div>
 
